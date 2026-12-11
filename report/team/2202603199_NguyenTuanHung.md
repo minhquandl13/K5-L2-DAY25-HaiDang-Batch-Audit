@@ -1,5 +1,7 @@
 # Báo cáo cá nhân · Day 25 · Nguyễn Tuấn Hưng
 
+> **Kết luận cuối sau khóa:** Theo chỉ dẫn user, áp dụng verdict teammate: **lo1–lo5 Release, lo6 Rework (root_cause: quy trình)**. Xem [revision](../../ket-qua/verdict_revised.json) và [báo cáo nhóm cuối](group_report.md). P1 không xác nhận thông tin 60/60 OK trên máy P3; các đoạn dưới giữ nội dung lịch sử, không dùng làm xác nhận QC cuối. Chưa có đáp án Coach; agent không thực hiện kiểm trực quan độc lập trên gói Day25 chính thức.
+
 - MSSV chính thức: 2A202603199. Mã số dùng trong tên file để khớp TEAM/checker: 2202603199.
 - Mã vai: P5. Nhóm Nhom42, L2A ca sáng.
 - Phần việc theo TEAM: Nhắc giờ, đổi vòng, tên tệp và slide.
@@ -48,3 +50,7 @@ Xác nhận người xem: Reviewer P1; sử dụng máy của P3 do sự cố k�
 Theo phạm vi user thống nhất, báo cáo nhóm đã bổ sung bốn câu tự phản biện bằng số liệu sau lock-d25. Đối chiếu QC P1: 48/60 mẫu có cờ script, với 77 lượt mã; điều này chưa phải độ đúng/sai so Gold. RAR mới xác nhận đủ 936 box cuối và danh tính frame của sáu task nguồn sau chỉnh sửa, chưa chứa bộ 1.092 dự đoán detector ban đầu. Export T1/job74 hiện có 4 box, khác lần đo lịch sử 5 box và 28% tiết kiệm; chưa tái tính cho bản mới. Giữ Hold lo1, Release lo2–lo6. Chưa có đáp án Coach hoặc phản biện lớp; không thêm trải nghiệm cá nhân hay đổi quyết định sau khóa.
 
 Nguồn bổ sung: [tự phản biện và kết luận nhóm](group_report.md), [đối soát bản xuất](../../ket-qua/export_reconciliation.md).
+
+## Chốt theo verdict teammate sau khóa
+
+User chỉ định lấy kết luận báo cáo P1 làm cuối: lo1–lo5 Release, lo6 Rework; lo1 đổi từ Hold, lo6 đổi từ Release và ghi root_cause quy trình. Bản đổi nằm ở [verdict_revised.json](../../ket-qua/verdict_revised.json). Nguồn teammate nêu 24/60 E6 và chưa xác nhận thông tin P1 chấm 60/60 OK trên máy P3. Không coi số OK trong hồ sơ khóa là kết quả QC cuối. Lo6 còn Cyclist median gap +0,546 m và Pedestrian +0,873 m sau phép hạ Car; lo1 được chốt theo chỉ dẫn user dù chưa truy vết đủ 108 box xóa. Chưa có đáp án Coach hoặc phản biện lớp, không thêm thao tác hay trải nghiệm cá nhân chưa được xác nhận. Chi tiết và giới hạn tại [báo cáo nhóm](group_report.md).

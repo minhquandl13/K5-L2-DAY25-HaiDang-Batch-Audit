@@ -1,0 +1,15 @@
+{
+  "group": "42",
+  "lots": {
+    "lo1": {
+      "verdict": "Release",
+      "root_cause": "model",
+      "evidence": "Thay Hold bằng Release theo verdict teammate trong report/team/2202603050_CaoQuangLinh.md tại remote commit a70e13f (tích hợp tại 73c809d), được user chỉ định làm kết luận cuối. Báo cáo nêu 3 box đã xóa được đối chiếu là E6 trên cây/bụi, Car hẹp 32/98 (32,7%) thuộc sai lệch model chung; đề xuất lo1–lo5 Release. Đây là chấp nhận verdict theo chỉ dẫn user, không chứng minh toàn bộ 108 box xóa hợp lệ. RAR chỉ có lo1 sau xóa 112 box; chưa đo recall/E5 trên toàn bộ vật bị mất. Không sử dụng tuyên bố 60/60 OK bị P1 phủ nhận làm căn cứ cuối."
+    },
+    "lo6": {
+      "verdict": "Rework",
+      "root_cause": "quy trình",
+      "evidence": "Thay Release bằng Rework theo verdict teammate trong report/team/2202603050_CaoQuangLinh.md tại remote commit a70e13f (tích hợp tại 73c809d), được user chỉ định làm kết luận cuối. Báo cáo nêu nhóm hạ 90 Car nhưng còn Cyclist median gap +0,546 m (51 mẫu nền), 39/54 lệch ít nhất 0,30 m và Pedestrian +0,873 m; dẫn Cyclist s01f56:p28 +0,5458 m và Car s01f56:p35 +0,8360 m. Giữ phép sửa Car, đánh dấu Rework vì nghi L-Z còn ở lớp chưa sửa. Số đo và quan sát này được tiếp nhận từ báo cáo teammate, chưa kiểm chứng độc lập trên gói Day25 gốc ở máy hiện tại. Không hạ hàng loạt hoặc đổi JSON/hash sau khóa."
+    }
+  }
+}
