@@ -26,3 +26,8 @@ Phép đo dùng box có tâm trong bán kính ngang 50 m. Có 1.060 box thuộc 
 - **Box ít điểm.** Dưới 5 điểm sinh cờ E6. Box xa hoặc bị che cũng có thể ít điểm. Script xuất số box, mẫu số, tỷ lệ và số frame cho từng mã E1, E2, E3, E6, E7. E4 (sai lớp), E5 (vật thiếu box) và E8 (che khuất) cần người kiểm trên ảnh và đám mây điểm.
 
 T3 chỉ chạy script. Các cờ trên là căn cứ rút mẫu; việc xác nhận lỗi và ghi nhật ký mở box thuộc T4.
+
+
+## Đối soát bản cuối
+
+Đo lại sáu JSON cuối với LiDAR local đã đổi trục x=-raw_y, y=raw_x cho báo cáo sau sửa khớp hoàn toàn tệp bàn giao. Có 904 box trong 50 m, 1.168 cờ trên 775 box khác nhau. Số liệu đầu file mô tả bản gốc 1.060 box và 1.535 cờ. Chưa có Gold/đáp án Coach để đo số cảnh báo đúng hoặc nhầm. QC 60/60 OK là kết quả đồng đội xác nhận theo thông tin user, không dùng làm nhãn chuẩn để chấm script.

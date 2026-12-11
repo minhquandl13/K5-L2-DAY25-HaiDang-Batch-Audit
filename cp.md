@@ -123,3 +123,22 @@ git push --atomic origin HEAD refs/tags/submit-d25
 ```
 
 - [ ] **Từng thành viên** tự nộp URL fork public trên LMS. Với ca chiều, hạn mặc định **11:59 GMT+7 ngày hôm sau**, trừ khi Coach thông báo khác. [Quy định nộp bài](SUBMISSION.md)
+
+
+## Cập nhật sau xác nhận OK của đồng đội
+
+Các mục phía trên là checklist/lịch sử bàn giao. Trạng thái hiện tại và phần còn thiếu lấy tại [completion_status.md](ket-qua/completion_status.md).
+
+- [x] Tái tạo sáu task/job local 47–52, 936 box, 36 frame, bảy camera/frame; đọc lại khớp nhãn nguồn.
+- [x] Tính lại số bản cuối: 904 box trong 50 m, 1.168 cờ trên 775 box, khớp báo cáo sau sửa.
+- [x] Bổ sung 12 lượt T4 theo xác nhận của đồng đội do user cung cấp và các số lượng xóa, giữ rõ phần thiếu truy vết/đổi người.
+- [x] Điền 60 QC OK **theo xác nhận của đồng đội do user cung cấp**, level trống, seed và hash không đổi.
+- [x] Cập nhật decision/diagnosis: lo1 Hold, lo2–lo6 Release có điều kiện theo xác nhận của đồng đội.
+- [x] Chuẩn bị present.pdf đúng năm slide và bốn câu phản biện dẫn số.
+- [x] Soạn báo cáo nhóm và năm bản cá nhân có ba câu exit ticket, ghi rõ chủ báo cáo chưa xác nhận đóng góp riêng.
+- [ ] Nhận pre-label gốc, truy vết xóa và chạy gate lock với nguồn thật.
+- [ ] Nhận đáp án T7, thực hiện phản biện T8 và cập nhật phần sau công bố.
+- [ ] Xác nhận báo cáo cá nhân; tạo/push hai tag theo đúng thứ tự khi đủ điều kiện.
+- [ ] Từng người tự nộp LMS.
+
+Xác nhận người xem: Reviewer P1; sử dụng máy của P3 do sự cố kỹ thuật. Nguồn: user cung cấp. Thông tin máy không thay đổi mã vai của người xem.

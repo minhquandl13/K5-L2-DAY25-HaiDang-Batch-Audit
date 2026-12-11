@@ -8,11 +8,17 @@
       "fix": {
         "deleted_boxes": 108
       },
-      "evidence": "52/141 Car hẹp hơn 1,70 m; cờ kích thước cũng xuất hiện ở các lô khác. Sau lần sửa trên CVAT còn 112 box, đã xóa 108. Chờ chấm 10 box.",
+      "evidence": "Hold vì xóa 108/220 box và thiếu truy vết gốc; trong 50 m Cyclist giảm 69 xuống 6. Mẫu chỉ gồm box còn lại, không đo vật bị thiếu. QC 10/10 OK do P1 xác nhận, dùng máy P3 do sự cố kỹ thuật; nguồn: user. Nhật ký có 2 mục xác minh tổng hợp cho bản cuối.",
       "verdict": "Hold",
       "root_cause": "quy trình",
-      "opened": 0,
-      "final_file": "lo1_fixed.json"
+      "opened": 2,
+      "final_file": "lo1_fixed.json",
+      "qc_review_basis": "teammate_confirmation_reported_by_user",
+      "qc_sample_count": 10,
+      "opened_basis": "reconstructed_from_teammate_confirmation",
+      "root_cause_basis": "giả thuyết từ số liệu/hồ sơ, chưa có đáp án Coach",
+      "qc_reviewer": "P1",
+      "review_machine_role": "P3"
     },
     "lo2": {
       "flag": true,
@@ -21,11 +27,17 @@
       "fix": {
         "deleted_boxes": 9
       },
-      "evidence": "145/145 box gốc thiếu đồng thời pp_id và score; tra box QC bằng frame và hình học. Sau lần sửa trên CVAT còn 136 box, đã xóa 9. Chờ chấm 9 box.",
-      "verdict": "Hold",
+      "evidence": "Release dựa trên QC 9/9 OK do P1 xác nhận, dùng máy P3 do sự cố kỹ thuật; nguồn: user. Nhật ký có 2 mục xác minh tổng hợp cho bản cuối.",
+      "verdict": "Release",
       "root_cause": "quy trình",
-      "opened": 0,
-      "final_file": "lo2_fixed.json"
+      "opened": 2,
+      "final_file": "lo2_fixed.json",
+      "qc_review_basis": "teammate_confirmation_reported_by_user",
+      "qc_sample_count": 9,
+      "opened_basis": "reconstructed_from_teammate_confirmation",
+      "root_cause_basis": "giả thuyết từ số liệu/hồ sơ, chưa có đáp án Coach",
+      "qc_reviewer": "P1",
+      "review_machine_role": "P3"
     },
     "lo3": {
       "flag": false,
@@ -34,11 +46,17 @@
       "fix": {
         "deleted_boxes": 9
       },
-      "evidence": "7/17 cặp Cyclist–Car vượt 135° trong 8 m, dưới ngưỡng sàng lọc 50%. Sau lần sửa trên CVAT còn 174 box, đã xóa 9. Chờ chấm 12 box.",
-      "verdict": "Hold",
-      "root_cause": "quy trình",
-      "opened": 0,
-      "final_file": "lo3_fixed.json"
+      "evidence": "Release dựa trên QC 12/12 OK do P1 xác nhận, dùng máy P3 do sự cố kỹ thuật; nguồn: user. Nhật ký có 2 mục xác minh tổng hợp cho bản cuối.",
+      "verdict": "Release",
+      "root_cause": "model",
+      "opened": 2,
+      "final_file": "lo3_fixed.json",
+      "qc_review_basis": "teammate_confirmation_reported_by_user",
+      "qc_sample_count": 12,
+      "opened_basis": "reconstructed_from_teammate_confirmation",
+      "root_cause_basis": "giả thuyết từ số liệu/hồ sơ, chưa có đáp án Coach",
+      "qc_reviewer": "P1",
+      "review_machine_role": "P3"
     },
     "lo4": {
       "flag": true,
@@ -51,11 +69,17 @@
         "keep_base": true,
         "deleted_boxes": 8
       },
-      "evidence": "Trước sửa 135/135 Car dưới cận chiều rộng; sau sửa 72/135 đạt cả ba khoảng kích thước. Sau lần sửa trên CVAT còn 162 box, đã xóa 8. Chờ chấm 9 box.",
-      "verdict": "Hold",
+      "evidence": "Release dựa trên QC 9/9 OK do P1 xác nhận, dùng máy P3 do sự cố kỹ thuật; nguồn: user. Nhật ký có 2 mục xác minh tổng hợp cho bản cuối.",
+      "verdict": "Release",
       "root_cause": "quy trình",
-      "opened": 0,
-      "final_file": "lo4_fixed.json"
+      "opened": 2,
+      "final_file": "lo4_fixed.json",
+      "qc_review_basis": "teammate_confirmation_reported_by_user",
+      "qc_sample_count": 9,
+      "opened_basis": "reconstructed_from_teammate_confirmation",
+      "root_cause_basis": "giả thuyết từ số liệu/hồ sơ, chưa có đáp án Coach",
+      "qc_reviewer": "P1",
+      "review_machine_role": "P3"
     },
     "lo5": {
       "flag": false,
@@ -64,11 +88,17 @@
       "fix": {
         "deleted_boxes": 10
       },
-      "evidence": "33/123 Car hẹp hơn 1,70 m; trung vị chiều rộng Car 1,741 m. Sau lần sửa trên CVAT còn 172 box, đã xóa 10. Chờ chấm 10 box.",
-      "verdict": "Hold",
-      "root_cause": "quy trình",
-      "opened": 0,
-      "final_file": "lo5_fixed.json"
+      "evidence": "Release dựa trên QC 10/10 OK do P1 xác nhận, dùng máy P3 do sự cố kỹ thuật; nguồn: user. Nhật ký có 2 mục xác minh tổng hợp cho bản cuối.",
+      "verdict": "Release",
+      "root_cause": "model",
+      "opened": 2,
+      "final_file": "lo5_fixed.json",
+      "qc_review_basis": "teammate_confirmation_reported_by_user",
+      "qc_sample_count": 10,
+      "opened_basis": "reconstructed_from_teammate_confirmation",
+      "root_cause_basis": "giả thuyết từ số liệu/hồ sơ, chưa có đáp án Coach",
+      "qc_reviewer": "P1",
+      "review_machine_role": "P3"
     },
     "lo6": {
       "flag": true,
@@ -79,11 +109,41 @@
         "n_boxes": 90,
         "deleted_boxes": 12
       },
-      "evidence": "Đã hạ 90 Car; trung vị khoảng cách đáy–đất trên 117 Car giảm từ +0,518 xuống +0,138 m. Sau lần sửa trên CVAT còn 180 box, đã xóa 12. Chờ chấm 10 box.",
-      "verdict": "Hold",
+      "evidence": "Release dựa trên QC 10/10 OK do P1 xác nhận, dùng máy P3 do sự cố kỹ thuật; nguồn: user. Nhật ký có 2 mục xác minh tổng hợp cho bản cuối.",
+      "verdict": "Release",
       "root_cause": "quy trình",
-      "opened": 0,
-      "final_file": "lo6_fixed.json"
+      "opened": 2,
+      "final_file": "lo6_fixed.json",
+      "qc_review_basis": "teammate_confirmation_reported_by_user",
+      "qc_sample_count": 10,
+      "opened_basis": "reconstructed_from_teammate_confirmation",
+      "root_cause_basis": "giả thuyết từ số liệu/hồ sơ, chưa có đáp án Coach",
+      "qc_reviewer": "P1",
+      "review_machine_role": "P3"
     }
+  },
+  "review_confirmation": {
+    "status": "teammate_confirmed_all_ok",
+    "source": "User thông báo teammate đã xác nhận OK.",
+    "qc_ok_count": 60,
+    "reviewer_roles_by_lot": {
+      "lo1": "P1",
+      "lo2": "P1",
+      "lo3": "P1",
+      "lo4": "P1",
+      "lo5": "P1",
+      "lo6": "P1"
+    },
+    "per_box_visual_notes_available": false,
+    "t4_reconstructed_review_entries": 12,
+    "original_source_log_visual_rows": 0,
+    "independent_role_rotation_proven": false,
+    "coach_answer_available": false,
+    "peer_defence_completed": false,
+    "original_prelabels_available": false,
+    "review_machine_role": "P3",
+    "machine_reason": "sự cố kỹ thuật",
+    "confirmation_detail": "Reviewer P1; sử dụng máy của P3 do sự cố kỹ thuật.",
+    "identity_source": "User xác nhận mã vai và máy sử dụng trong cuộc trao đổi."
   }
 }

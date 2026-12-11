@@ -27,3 +27,6 @@ Giữ `pp_id` 0 và 2. Sửa hướng box 1 từ 1,538 thành 4,680 rad, tương
 | p9 (pp_id 8) | Car | 0,5292 | Cam07 thấy bụi cây tròn cạnh người đi bộ. Box chứa tới 589 điểm. |
 
 Script Day 24 trả về 14 cờ cho 11 cuboid, chi tiết trong `local/t1_flags.csv`. Cờ E6 ở p7 giúp tìm ra một box Car sai trên dải cây ở cam06. Script bỏ sót p6, một box Cyclist cũng nằm trên cây. Trên frame này, số điểm lớn hoặc điểm tin cậy cao riêng lẻ chưa đủ để giữ box. Với hàng cây sát đường, cần đối chiếu hình chiếu camera để xác định lớp.
+
+
+Ghi chú môi trường: job 74 nêu trên thuộc máy làm T1 nguồn. Các task Day25 tái tạo local là 47–52; chưa tái tạo task T1 hoặc CSV nguồn trên checkout này.

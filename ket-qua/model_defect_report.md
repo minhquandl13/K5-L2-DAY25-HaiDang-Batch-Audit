@@ -49,3 +49,20 @@ Mỗi ô ghi số box có ít nhất một cờ / số box gốc trong dải. Kh
 ## 5. Phạm vi chưa kiểm
 
 Nhật ký T4 có 28 dòng kiểm bằng số, chưa có lượt soi trực quan được ghi nhận. Bảng không bao phủ box ngoài 50 m hay vật bị bỏ sót hoàn toàn; sai lớp, che khuất và hướng chuyển động thực còn cần ảnh đối chiếu. Hai Bus của lo2 trong phạm vi đều ở dải 30–50 m nên chưa thể suy rộng theo khoảng cách.
+
+## Cập nhật theo bản cuối 936 box và xác nhận QC của đồng đội
+
+Các phần trên giữ số liệu lịch sử của bước sửa hình học. Bản cuối sau xóa có 936 box, 904 box trong 50 m. Đo lại từ LiDAR local sau đổi trục cho báo cáo sau sửa khớp hoàn toàn tệp đã bàn giao: 1.168 cờ trên 775/904 box. Độ giảm số cờ còn chịu ảnh hưởng của 156 box đã xóa, chưa phải tỷ lệ sửa đúng so với nhãn chuẩn.
+
+| Lô | Box cuối trong 50 m | Box có cờ | Số cờ | QC OK theo xác nhận của đồng đội | Quyết định |
+|---|---:|---:|---:|---:|---|
+| lo1 | 111 | 99 | 153 | 10/10 | Hold |
+| lo2 | 105 | 79 | 120 | 9/9 | Release |
+| lo3 | 174 | 150 | 222 | 12/12 | Release |
+| lo4 | 162 | 144 | 230 | 9/9 | Release |
+| lo5 | 172 | 142 | 206 | 10/10 | Release |
+| lo6 | 180 | 161 | 237 | 10/10 | Release |
+
+Lo4: 72/135 là số giai đoạn ngay sau scale trước xóa; bản cuối có 70/127 Car đạt cả ba khoảng (55,12%). Lo6: 117 là số Car đo được nền trước sửa/xóa; bản cuối có 110, median gap +0,138 m. Không gọi đây là so sánh trên cùng tập cặp.
+
+Đồng đội đã xác nhận ảnh và cả 60 mẫu QC đều OK, theo thông tin user cung cấp. Lịch sử 156 box xóa và đáp án Coach vẫn cần nguồn riêng. Giữ Hold lo1 và giữ các ticket mở. Theo dõi E5 trên toàn cảnh vì mẫu box còn lại không đo recall.
