@@ -142,3 +142,7 @@ Các mục phía trên là checklist/lịch sử bàn giao. Trạng thái hiện
 - [ ] Từng người tự nộp LMS.
 
 Xác nhận người xem: Reviewer P1; sử dụng máy của P3 do sự cố kỹ thuật. Nguồn: user cung cấp. Thông tin máy không thay đổi mã vai của người xem.
+
+## Mốc hoàn thiện với nguồn RAR từ user
+
+Đã có CSV/frame list task nguồn để đối chiếu gate qua --data local/cvat_source_reference; metadata ghi rõ snapshot sau chỉnh sửa, không phải detector nguyên gốc. QC P1 giữ 60/60 OK; đối soát 936 box cuối khớp bản xuất và 48/60 mẫu có cờ script. T8 dùng tự phản biện nội bộ theo yêu cầu user, T7 chưa có đáp án Coach. Trạng thái chính xác và lệnh gate ở ket-qua/completion_status.md; mốc Git lấy từ hai tag được tạo theo thời gian thật.

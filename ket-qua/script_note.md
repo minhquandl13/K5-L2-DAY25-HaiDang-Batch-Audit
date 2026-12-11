@@ -31,3 +31,7 @@ T3 chỉ chạy script. Các cờ trên là căn cứ rút mẫu; việc xác nh
 ## Đối soát bản cuối
 
 Đo lại sáu JSON cuối với LiDAR local đã đổi trục x=-raw_y, y=raw_x cho báo cáo sau sửa khớp hoàn toàn tệp bàn giao. Có 904 box trong 50 m, 1.168 cờ trên 775 box khác nhau. Số liệu đầu file mô tả bản gốc 1.060 box và 1.535 cờ. Chưa có Gold/đáp án Coach để đo số cảnh báo đúng hoặc nhầm. QC 60/60 OK là kết quả đồng đội xác nhận theo thông tin user, không dùng làm nhãn chuẩn để chấm script.
+
+## Đối chiếu cờ với QC đã xác nhận
+
+Trên 60 mẫu QC P1 xác nhận OK, 48/60 box mang cờ script (80%), với 77 lượt mã: E7=41, E3=20, E2=14, E6=1, E1=1. Đây là kết quả đối chiếu với QC P1, chưa phải Gold. Cờ tâm điểm E7 cần đặc biệt thận trọng khi LiDAR chỉ thu mặt gần. Chi tiết theo lô và nguồn đối soát trong export_reconciliation.md.

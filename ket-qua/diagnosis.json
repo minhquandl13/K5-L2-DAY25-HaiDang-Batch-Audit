@@ -144,6 +144,31 @@
     "review_machine_role": "P3",
     "machine_reason": "sự cố kỹ thuật",
     "confirmation_detail": "Reviewer P1; sử dụng máy của P3 do sự cố kỹ thuật.",
-    "identity_source": "User xác nhận mã vai và máy sử dụng trong cuộc trao đổi."
+    "identity_source": "User xác nhận mã vai và máy sử dụng trong cuộc trao đổi.",
+    "defence_mode": "internal_numerical_self_review_authorized_by_user"
+  },
+  "source_frame_reference": {
+    "kind": "authentic_source_task_CVAT_exports_after_edits",
+    "source_jobs": [
+      68,
+      69,
+      70,
+      71,
+      72,
+      73
+    ],
+    "final_jobs": [
+      68,
+      69,
+      70,
+      75,
+      72,
+      76
+    ],
+    "archive_sha256": "178a0a9833c6159936174e2c5e8a0f1fb9b76b8e28d14db91997e95238f0ce12",
+    "checkpoint_data_path": "local/cvat_source_reference",
+    "source_frames_verified": true,
+    "final_cuboids_matched": 936,
+    "untouched_detector_baseline_recovered": false
   }
 }

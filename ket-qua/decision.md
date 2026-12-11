@@ -33,3 +33,7 @@ Nhật ký giữ 28 dòng kiểm bằng số (opened=N) và 12 mục xác minh T
 Thiếu sáu pre-label gốc, danh sách từng box xóa, đáp án T7 và biên bản phản biện T8. Chưa có tag lock-d25. Không tạo verdict_revised.json vì đây là cập nhật trước khóa, chưa có đổi quyết định sau phản biện.
 
 Xác nhận người xem: Reviewer P1; sử dụng máy của P3 do sự cố kỹ thuật. Nguồn: user cung cấp. Thông tin máy không thay đổi mã vai của người xem.
+
+## Nguồn frame đã đối soát trước khóa
+
+Đã nhận RAR CSV nguồn từ user, đối soát 936 box cuối và tập frame của sáu task nguồn. Gate chạy với --data local/cvat_source_reference, dựng từ CSV/frame list có hash, metadata ghi đúng giai đoạn sau chỉnh sửa. Đoạn thiếu nguồn ở trên nói đến bộ detector nguyên gốc 1.092 box, vẫn chưa phục hồi. Giữ toàn bộ verdict và hash QC. T8 chuyển sang tự phản biện nội bộ theo lựa chọn user, T7 chưa có đáp án Coach. Mốc khóa/nộp thực tế lấy từ tag Git, không nhận là tag đã được tạo trong giờ học.
