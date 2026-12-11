@@ -47,3 +47,9 @@ Tôi giữ phép sửa khi chỉ số trước/sau cải thiện và ít nhất 
 Xem hết cả 7 box, chọn **Hold** và ghi lý do vào `qc_shortfall` trong `diagnosis.json`; ghi số mẫu thực tế và seed trong `decision.md`. Nếu tổng quần thể cho phép, rút bù từ lô khác cho đủ 60 mẫu, nhưng vẫn giữ Hold cho lô thiếu mẫu đến lúc nộp. Hiện cả sáu lô đều trên 8 box đủ điều kiện nên ngoại lệ này chưa được áp dụng.
 
 Nguồn: [quyết định nhóm](../../ket-qua/decision.md), [chẩn đoán sáu lô](../../ket-qua/diagnosis.json), [báo cáo script trước sửa](../../ket-qua/batch_report.json), [báo cáo sau sửa](../../ket-qua/batch_report_sau_sua.json), [nhật ký sửa](../../ket-qua/fix_log.csv), [ghi chú script](../../ket-qua/script_note.md), [báo cáo T1](../../ket-qua/prelabel_report.md), [phiếu cá nhân gốc](../../ngay-25/phieu-ca-nhan.md).
+
+## Bổ sung sau tự phản biện nội bộ
+
+Theo phạm vi user thống nhất, báo cáo nhóm đã bổ sung bốn câu tự phản biện bằng số liệu sau lock-d25. Đối chiếu QC P1: 48/60 mẫu có cờ script, với 77 lượt mã; điều này chưa phải độ đúng/sai so Gold. RAR mới xác nhận đủ 936 box cuối và danh tính frame của sáu task nguồn sau chỉnh sửa, chưa chứa bộ 1.092 dự đoán detector ban đầu. Export T1/job74 hiện có 4 box, khác lần đo lịch sử 5 box và 28% tiết kiệm; chưa tái tính cho bản mới. Giữ Hold lo1, Release lo2–lo6. Chưa có đáp án Coach hoặc phản biện lớp; không thêm trải nghiệm cá nhân hay đổi quyết định sau khóa.
+
+Nguồn bổ sung: [tự phản biện và kết luận nhóm](group_report.md), [đối soát bản xuất](../../ket-qua/export_reconciliation.md).

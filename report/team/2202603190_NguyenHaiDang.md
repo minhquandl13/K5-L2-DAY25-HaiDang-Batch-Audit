@@ -56,3 +56,9 @@ Lo6 có median gap Car +0,518 m trước sửa với 117 mẫu nền và +0,138 
 Xem đủ cả 7, chọn Hold và ghi lý do ở qc_shortfall trong diagnosis.json. Ghi số thực tế và seed trong decision.md. Rút bù từ lô khác cho đủ 60 nếu tổng quần thể cho phép, nhưng vẫn giữ Hold cho lô thiếu mẫu đến khi nộp. Hiện sáu lô đều trên 8 box đủ điều kiện nên không áp dụng ngoại lệ này.
 
 Nguồn: [phiếu QC](../../ket-qua/qc.csv), [quyết định nhóm](../../ket-qua/decision.md), [chẩn đoán sáu lô](../../ket-qua/diagnosis.json), [báo cáo lỗi model](../../ket-qua/model_defect_report.md), [phiếu cá nhân gốc](../../ngay-25/phieu-ca-nhan.md).
+
+## Bổ sung sau tự phản biện nội bộ
+
+Theo phạm vi user thống nhất, báo cáo nhóm đã bổ sung bốn câu tự phản biện bằng số liệu sau lock-d25. Đối chiếu QC P1: 48/60 mẫu có cờ script, với 77 lượt mã; điều này chưa phải độ đúng/sai so Gold. RAR mới xác nhận đủ 936 box cuối và danh tính frame của sáu task nguồn sau chỉnh sửa, chưa chứa bộ 1.092 dự đoán detector ban đầu. Export T1/job74 hiện có 4 box, khác lần đo lịch sử 5 box và 28% tiết kiệm; chưa tái tính cho bản mới. Giữ Hold lo1, Release lo2–lo6. Chưa có đáp án Coach hoặc phản biện lớp; không thêm trải nghiệm cá nhân hay đổi quyết định sau khóa.
+
+Nguồn bổ sung: [tự phản biện và kết luận nhóm](group_report.md), [đối soát bản xuất](../../ket-qua/export_reconciliation.md).

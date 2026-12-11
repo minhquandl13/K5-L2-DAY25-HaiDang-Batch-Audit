@@ -44,3 +44,9 @@ Xem đủ cả 7, chọn Hold và ghi lý do ở qc_shortfall trong diagnosis.js
 Nguồn: [quyết định nhóm](../../ket-qua/decision.md), [báo cáo lỗi model](../../ket-qua/model_defect_report.md), [phiếu cá nhân gốc](../../ngay-25/phieu-ca-nhan.md). Chủ báo cáo cần rà lại và xác nhận trước khi dùng như báo cáo trải nghiệm cá nhân.
 
 Xác nhận người xem: Reviewer P1; sử dụng máy của P3 do sự cố kỹ thuật. Nguồn: user cung cấp. Thông tin máy không thay đổi mã vai của người xem.
+
+## Bổ sung sau tự phản biện nội bộ
+
+Theo phạm vi user thống nhất, báo cáo nhóm đã bổ sung bốn câu tự phản biện bằng số liệu sau lock-d25. Đối chiếu QC P1: 48/60 mẫu có cờ script, với 77 lượt mã; điều này chưa phải độ đúng/sai so Gold. RAR mới xác nhận đủ 936 box cuối và danh tính frame của sáu task nguồn sau chỉnh sửa, chưa chứa bộ 1.092 dự đoán detector ban đầu. Export T1/job74 hiện có 4 box, khác lần đo lịch sử 5 box và 28% tiết kiệm; chưa tái tính cho bản mới. Giữ Hold lo1, Release lo2–lo6. Chưa có đáp án Coach hoặc phản biện lớp; không thêm trải nghiệm cá nhân hay đổi quyết định sau khóa.
+
+Nguồn bổ sung: [tự phản biện và kết luận nhóm](group_report.md), [đối soát bản xuất](../../ket-qua/export_reconciliation.md).
