@@ -97,7 +97,7 @@ def rule_base(box, ctx):
 
 
 def rule_size(box, ctx):
-    bounds = [(low * 0.85, high * 1.15) for low, high in SIZES[box["label"]]]
+    bounds = SIZES[box["label"]]
     return ["E3"] if any(not low <= box[k] <= high for k, (low, high) in zip("lwh", bounds)) else []
 
 
@@ -108,23 +108,96 @@ def rule_points(box, ctx):
 
 # ---- Lot rules. Each returns {"flag", "type", "evidence"}. ----
 
+def groups(lot):
+    for cls in SIZES:
+        boxes = [b for b in lot if b["label"] == cls]
+        if boxes:
+            yield cls, boxes
+
+
+def median(values):
+    return round(float(statistics.median(values)), 3) if values else None
+
+
+def result(kind, flagged, evidence):
+    return {"flag": bool(flagged), "type": kind if flagged else "L-NONE", "evidence": evidence}
+
+
 def batch_rule_base(lot, ctx):
-    """Example: median box base per class against REF_BASE. Threshold 0.25 m is a placeholder."""
-    evidence, flag = {}, False
-    for cls, ref in REF_BASE.items():
-        values = [base(b) for b in lot if b["label"] == cls]
-        if len(values) < 5:
-            continue
-        median = round(statistics.median(values), 3)
-        evidence[f"median_base_{cls.lower()}"] = median
-        evidence[f"n_{cls.lower()}"] = len(values)
-        if abs(median - ref) > 0.25:
-            flag = True
-            evidence[f"ref_{cls.lower()}"] = ref
-    return {"flag": flag, "type": "L-Z" if flag else "L-NONE", "evidence": evidence}
+    evidence, flagged = {}, False
+    for cls, boxes in groups(lot):
+        bases = [base(b) for b in boxes]
+        ref = REF_BASE[cls]
+        above = sum(z - ref >= 0.3 for z in bases)
+        below = sum(ref - z >= 0.3 for z in bases)
+        gaps = [base(b) - g for b in boxes if (g := ctx.ground_z(b)) is not None]
+        evidence[f"median_base_{cls.lower()}"] = median(bases)
+        evidence[cls] = dict(n=len(boxes), ref=ref, above=above, below=below,
+                             ground_n=len(gaps), median_ground_gap=median(gaps))
+        flagged |= abs(statistics.median(bases) - ref) >= 0.3 and max(above, below) >= 0.6 * len(boxes)
+    return result("L-Z", flagged, evidence)
 
 
-# Add batch_rule_* for the other lot-level types you planned (L-YAW, L-SIZE, L-XY, ...).
+def batch_rule_size(lot, ctx):
+    evidence, flagged = {}, False
+    for cls, boxes in groups(lot):
+        row = {"n": len(boxes)}
+        for key, (lo, hi) in zip("lwh", SIZES[cls]):
+            values = [b[key] for b in boxes]
+            below, above = sum(v < lo for v in values), sum(v > hi for v in values)
+            row[key] = dict(median=median(values), below=below, above=above)
+            flagged |= max(below, above) >= 0.3 * len(boxes)
+        inside = sum(not rule_size(b, ctx) for b in boxes)
+        row["inside_rate"] = round(inside / len(boxes), 4)
+        evidence[cls] = row
+    return result("L-SIZE", flagged, evidence)
+
+
+def center_offset(box, ctx):
+    points = ctx.points_in(box)
+    if len(points) >= 10:
+        x, y = np.median(points[:, :2], axis=0)
+        return math.hypot(float(x) - box["x"], float(y) - box["y"])
+
+
+def rule_center(box, ctx):
+    offset = center_offset(box, ctx)
+    return ["E7"] if offset is not None and offset > 0.5 else []
+
+
+def batch_rule_center(lot, ctx):
+    evidence, flagged = {}, False
+    for cls, boxes in groups(lot):
+        offsets = [d for b in boxes if (d := center_offset(b, ctx)) is not None]
+        high = [b for b in boxes if rule_center(b, ctx)]
+        evidence[cls] = dict(n=len(boxes), eligible=len(offsets), median_offset=median(offsets),
+                             above=len(high))
+        flagged |= len(high) >= 0.3 * len(boxes) and len({b["frame"] for b in high}) >= 2
+    return result("L-XY", flagged, evidence)
+
+
+def nearest_car_angle(box, ctx, radius):
+    cars = [b for b in ctx.neighbors(box, radius) if b["label"] == "Car"]
+    if cars:
+        car = min(cars, key=lambda b: math.hypot(b["x"] - box["x"], b["y"] - box["y"]))
+        return abs(math.degrees(math.remainder(box["yaw"] - car["yaw"], math.tau)))
+
+
+def rule_yaw(box, ctx):
+    angle = nearest_car_angle(box, ctx, 8) if box["label"] == "Cyclist" else None
+    return ["E1"] if angle is not None and angle > 135 else []
+
+
+def batch_rule_yaw(lot, ctx):
+    evidence, flagged = {}, False
+    for radius, threshold in ((8, 135), (10, 150)):
+        angles = [a for b in lot if b["label"] == "Cyclist"
+                  if (a := nearest_car_angle(b, ctx, radius)) is not None]
+        opposite = sum(a > threshold for a in angles)
+        evidence[f"{radius}m_{threshold}deg"] = dict(eligible=len(angles), opposite=opposite,
+            rate=round(opposite / len(angles), 4) if angles else None)
+        flagged |= len(angles) >= 5 and opposite >= 0.5 * len(angles)
+    return result("L-YAW", flagged, evidence)
 
 
 def read_lot(path):
@@ -180,19 +253,32 @@ def run(lots):
     for name, (lot_dir, path) in lots.items():
         boxes = read_lot(path)
         ctx = LotContext(lot_dir, boxes)
+        start = len(flags)
         for box in boxes:
             for rule_name, rule in box_rules:
                 flags.extend((name, box["frame"], box["box_id"], box["label"], code, rule_name)
                              for code in rule(box, ctx))
         entries = []
+        metrics = {}
         for rule_name, rule in lot_rules:
             result = rule(boxes, ctx)
             if result.get("type") not in LOT_TYPES or not isinstance(result.get("evidence", {}), dict):
                 raise ValueError(f"{rule_name} trả type ngoài {LOT_TYPES} hoặc evidence không phải dict")
+            metrics[rule_name] = result["evidence"]
             if result.get("flag"):
                 entries.append({"lot": name, "flag": True, "type": result["type"],
                                 "evidence": result.get("evidence", {}), "rule": rule_name})
-        report.extend(entries or [{"lot": name, "flag": False, "type": "L-NONE", "evidence": {}}])
+        rates = {}
+        for cls, group in groups(boxes):
+            rates[cls] = {}
+            for code in ("E1", "E2", "E3", "E6", "E7"):
+                hits = {(f, i) for _, f, i, label, c, _ in flags[start:] if label == cls and c == code}
+                rates[cls][code] = dict(count=len(hits), n=len(group), frames=len({f for f, _ in hits}),
+                                        rate=round(len(hits) / len(group), 4))
+        if not entries:
+            entries.append({"lot": name, "flag": False, "type": "L-NONE", "evidence": {}})
+        entries[0]["metrics"] = dict(metrics, code_rates=rates)
+        report.extend(entries)
         table.extend(class_table(name, boxes))
     return report, flags, table
 

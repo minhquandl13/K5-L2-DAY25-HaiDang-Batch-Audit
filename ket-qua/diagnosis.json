@@ -1,0 +1,89 @@
+{
+  "group": "42",
+  "lots": {
+    "lo1": {
+      "flag": false,
+      "type": "L-NONE",
+      "scope": "",
+      "fix": {
+        "deleted_boxes": 108
+      },
+      "evidence": "52/141 Car hẹp hơn 1,70 m; cờ kích thước cũng xuất hiện ở các lô khác. Sau lần sửa trên CVAT còn 112 box, đã xóa 108. Chờ chấm 10 box.",
+      "verdict": "Hold",
+      "root_cause": "quy trình",
+      "opened": 0,
+      "final_file": "lo1_fixed.json"
+    },
+    "lo2": {
+      "flag": true,
+      "type": "L-OTHER",
+      "scope": "thuộc tính dự đoán",
+      "fix": {
+        "deleted_boxes": 9
+      },
+      "evidence": "145/145 box gốc thiếu đồng thời pp_id và score; tra box QC bằng frame và hình học. Sau lần sửa trên CVAT còn 136 box, đã xóa 9. Chờ chấm 9 box.",
+      "verdict": "Hold",
+      "root_cause": "quy trình",
+      "opened": 0,
+      "final_file": "lo2_fixed.json"
+    },
+    "lo3": {
+      "flag": false,
+      "type": "L-NONE",
+      "scope": "",
+      "fix": {
+        "deleted_boxes": 9
+      },
+      "evidence": "7/17 cặp Cyclist–Car vượt 135° trong 8 m, dưới ngưỡng sàng lọc 50%. Sau lần sửa trên CVAT còn 174 box, đã xóa 9. Chờ chấm 12 box.",
+      "verdict": "Hold",
+      "root_cause": "quy trình",
+      "opened": 0,
+      "final_file": "lo3_fixed.json"
+    },
+    "lo4": {
+      "flag": true,
+      "type": "L-SIZE",
+      "scope": "Car",
+      "fix": {
+        "scale_l": 1.15,
+        "scale_w": 1.16,
+        "scale_h": 1.18,
+        "keep_base": true,
+        "deleted_boxes": 8
+      },
+      "evidence": "Trước sửa 135/135 Car dưới cận chiều rộng; sau sửa 72/135 đạt cả ba khoảng kích thước. Sau lần sửa trên CVAT còn 162 box, đã xóa 8. Chờ chấm 9 box.",
+      "verdict": "Hold",
+      "root_cause": "quy trình",
+      "opened": 0,
+      "final_file": "lo4_fixed.json"
+    },
+    "lo5": {
+      "flag": false,
+      "type": "L-NONE",
+      "scope": "",
+      "fix": {
+        "deleted_boxes": 10
+      },
+      "evidence": "33/123 Car hẹp hơn 1,70 m; trung vị chiều rộng Car 1,741 m. Sau lần sửa trên CVAT còn 172 box, đã xóa 10. Chờ chấm 10 box.",
+      "verdict": "Hold",
+      "root_cause": "quy trình",
+      "opened": 0,
+      "final_file": "lo5_fixed.json"
+    },
+    "lo6": {
+      "flag": true,
+      "type": "L-Z",
+      "scope": "Car có đáy cao hơn nền trên 0,30 m",
+      "fix": {
+        "dz": -0.45,
+        "n_boxes": 90,
+        "deleted_boxes": 12
+      },
+      "evidence": "Đã hạ 90 Car; trung vị khoảng cách đáy–đất trên 117 Car giảm từ +0,518 xuống +0,138 m. Sau lần sửa trên CVAT còn 180 box, đã xóa 12. Chờ chấm 10 box.",
+      "verdict": "Hold",
+      "root_cause": "quy trình",
+      "opened": 0,
+      "final_file": "lo6_fixed.json"
+    }
+  }
+}
