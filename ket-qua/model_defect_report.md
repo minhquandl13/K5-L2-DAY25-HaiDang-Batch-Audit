@@ -66,3 +66,7 @@ Các phần trên giữ số liệu lịch sử của bước sửa hình học.
 Lo4: 72/135 là số giai đoạn ngay sau scale trước xóa; bản cuối có 70/127 Car đạt cả ba khoảng (55,12%). Lo6: 117 là số Car đo được nền trước sửa/xóa; bản cuối có 110, median gap +0,138 m. Không gọi đây là so sánh trên cùng tập cặp.
 
 Đồng đội đã xác nhận ảnh và cả 60 mẫu QC đều OK, theo thông tin user cung cấp. Lịch sử 156 box xóa và đáp án Coach vẫn cần nguồn riêng. Giữ Hold lo1 và giữ các ticket mở. Theo dõi E5 trên toàn cảnh vì mẫu box còn lại không đo recall.
+
+## Bổ sung từ RAR và QC P1
+
+Đã đối soát 936 box cuối khớp bản xuất CVAT của user. Jobs nguồn 68–73 hiện có 941 box, đã qua chỉnh sửa; không phải 1.092 dự đoán ban đầu. Giai đoạn lo4 nguồn/cuối có Car 129/127 và Cyclist 28/30; lo6 có 185/180 box. Trong mẫu QC có 48/60 box mang cờ dù P1 xác nhận OK. Xem export_reconciliation.md để phân biệt số lịch sử, số ở snapshot xuất và giới hạn đối chiếu.

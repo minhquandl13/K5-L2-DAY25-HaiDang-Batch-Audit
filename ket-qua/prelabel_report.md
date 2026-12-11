@@ -30,3 +30,7 @@ Script Day 24 trả về 14 cờ cho 11 cuboid, chi tiết trong `local/t1_flags
 
 
 Ghi chú môi trường: job 74 nêu trên thuộc máy làm T1 nguồn. Các task Day25 tái tạo local là 47–52; chưa tái tạo task T1 hoặc CSV nguồn trên checkout này.
+
+## Đối soát với bản xuất job 74 được bổ sung
+
+CSV job 74 trong RAR hiện có 4 box: 2 Car, 1 Cyclist, 1 Pedestrian, frame s03f33. Số 5 box, công 3,6 và tiết kiệm 28% ở trên thuộc lần đo lịch sử trong bàn giao. Chưa có snapshot detector T1 và CSV v1 để tái tính các công trên bản 4 box mới; không dùng 28% cho giai đoạn mới.
