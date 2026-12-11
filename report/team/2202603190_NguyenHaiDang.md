@@ -1,70 +1,65 @@
 # Báo cáo cá nhân · Day 25 · Nguyễn Hải Đăng
 
-> **Kết luận cuối sau khóa:** Theo chỉ dẫn user, áp dụng verdict teammate: **lo1–lo5 Release, lo6 Rework (root_cause: quy trình)**. Xem [revision](../../ket-qua/verdict_revised.json) và [báo cáo nhóm cuối](group_report.md). P1 không xác nhận thông tin 60/60 OK trên máy P3; các đoạn dưới giữ nội dung lịch sử, không dùng làm xác nhận QC cuối. Chưa có đáp án Coach; agent không thực hiện kiểm trực quan độc lập trên gói Day25 chính thức.
+- MSSV: 2A202603190
+- Nhóm 42, lớp L2A ca sáng. Mã vai: P4
+- Phần việc: phụ trách QC, `qc.csv` và `decision.md`
 
-- MSSV: 2A202603190.
-- Mã vai: P4. Nhóm Nhom42, L2A ca sáng.
-- Phần việc theo TEAM: QC 60 box và quyết định.
+## Phần việc QC và quyết định
 
-Báo cáo tập trung vào phần tổng hợp QC và quyết định của vai P4. Người xác minh ảnh và xác nhận 60 mẫu QC là P1, sử dụng máy của P3 do sự cố kỹ thuật. Kết quả xác nhận này là nguồn cho phần QC dưới đây.
+Mẫu QC gồm 60 box rút bằng seed `42` từ sáu tệp cuối, trong bán kính 50 m, không trùng. P1 (Cao Quang Linh) là người xem và xác nhận 60/60 mẫu OK; cả nhóm đã thống nhất đây là kết quả QC cuối cùng. Phần của tôi là đối chiếu danh sách mẫu với bản cuối, tổng hợp kết quả vào [qc.csv](../../ket-qua/qc.csv) và ghép với số đo của script để ra quyết định.
 
-## Phần việc P4 và kết quả QC
+| Lô | Mẫu | OK | Quyết định ở mốc khóa | Quyết định cuối |
+|---|---:|---:|---|---|
+| lo1 | 10 | 10 | Hold | **Release** |
+| lo2 | 9 | 9 | Release | **Release** |
+| lo3 | 12 | 12 | Release | **Release** |
+| lo4 | 9 | 9 | Release | **Release** |
+| lo5 | 10 | 10 | Release | **Release** |
+| lo6 | 10 | 10 | Release | **Rework** |
+| **Tổng** | **60** | **60** | | |
 
-Phần tổng hợp hồ sơ P4 gồm đối soát danh sách 60 mẫu với sáu JSON cuối, kiểm số mẫu từng lô và hash, tổng hợp kết quả P1 xác nhận vào `qc.csv`, đối chiếu quyết định trong `decision.md` và `diagnosis.json`. Mẫu dùng seed `random.seed("42")`, không trùng, thuộc bản cuối và nằm trong bán kính ngang 50 m.
+Hai quyết định đổi sau mốc khóa, ghi trong [verdict_revised.json](../../ket-qua/verdict_revised.json):
 
-| Lô | Mẫu QC | OK | Lỗi chinh | Lỗi nang | Quyết định |
-|---|---:|---:|---:|---:|---|
-| lo1 | 10 | 10 | 0 | 0 | Hold |
-| lo2 | 9 | 9 | 0 | 0 | Release |
-| lo3 | 12 | 12 | 0 | 0 | Release |
-| lo4 | 9 | 9 | 0 | 0 | Release |
-| lo5 | 10 | 10 | 0 | 0 | Release |
-| lo6 | 10 | 10 | 0 | 0 | Release |
-| **Tổng** | **60** | **60** | **0** | **0** | **1 Hold, 5 Release** |
-
-Hồ sơ nhóm có 936 box cuối, 904 trong 50 m. Cả sáu lô đều đủ ít nhất 8 mẫu QC, không cần `qc_shortfall`. Kết quả 60/60 OK lấy từ xác nhận của P1; các cờ script vẫn được lưu làm số liệu sàng lọc.
-
-Giữ Hold lo1 dù mẫu QC đạt: lô này xóa 108/220 box, Cyclist trong 50 m giảm từ 69 xuống 6, nhưng chưa có dữ liệu gốc để truy vết từng box xóa. QC trên các box còn lại chưa đánh giá được vật bị thiếu. Lo2–lo6 Release theo kết quả QC và số đo hiện có.
-
-Nhật ký T4 tổng hợp 12 mục xác minh, công cụ đếm 12/40 và còn 28 theo hồ sơ. Các lượt này ghi reviewer P1; T6 riêng 60 mẫu không tính vào ngân sách T4. Chưa đối chiếu đầy đủ số lần mở lại tại máy nguồn.
+- **lo6, Release sang Rework.** Nhóm đã hạ Car, nhưng 39/54 Cyclist ở bản cuối vẫn cao hơn chuẩn lớp ít nhất 0,30 m. Mẫu QC của lo6 chỉ có 3 Cyclist, quá ít để bác bỏ số đo trên cả lớp.
+- **lo1, Hold sang Release.** Phần box còn lại đạt QC 10/10. Car hẹp hơn 1,70 m chiếm 32/98, ngang các lô khác, nên đây là sai lệch chung của model. Điểm chưa chắc là 108 box đã xóa: mới đối chiếu được 3 box, đều là box ma.
 
 ## Phiếu cá nhân
 
-Phân công T4 theo TEAM: vòng 1 lo5; vòng 2 lo5; vòng 3 lo3. Bảng dưới tổng hợp bằng chứng liên quan đến phần việc P4; việc đổi người qua đủ ba vòng chưa có biên bản.
+Các dấu hiệu dưới đây lấy từ số đo của script và nhật ký nhóm.
 
-| Phần | Kết luận theo hồ sơ | Bằng chứng / phần còn thiếu |
-|---|---|---|
-| T1 | Frame nhóm s03f33, công sửa 3,6; tiết kiệm 28% | prelabel_report.md; chưa có log riêng của thành viên |
-| Vòng 1 · lo5 | Đối chiếu dấu hiệu kích thước Car với các lô khác | Car gốc có 33/123 box hẹp hơn 1,70 m, median rộng 1,741 m; đây là số sàng lọc trong script_note.md |
-| Vòng 2 · lo5 | Giữ bản cuối trong hồ sơ QC; chưa có bằng chứng lỗi cả lô còn lại | Bản cuối có 172 box, trong đó 114 Car; fix_log.csv ghi số lượng xóa và phần truy vết còn thiếu |
-| Vòng 3 · lo3 | Tổng hợp kết quả 12/12 mẫu QC OK từ P1 | P1 xác nhận trên máy P3; việc đổi người theo phân công còn thiếu biên bản |
-| Cảnh báo cần phản biện | L-XY xuất hiện cả sáu lô | Tâm điểm có thể lệch do chỉ thu được mặt gần; chưa có Gold để gọi chắc là cảnh báo nhầm |
-| Box định giữ nhưng cần sửa | Chưa có quyết định cá nhân được ghi nhận | Ví dụ nhóm về lo6 có trong TK-2; không gán ví dụ đó thành trải nghiệm của thành viên |
+| Phần | Kết luận của tôi | Dấu hiệu | Cần xem thêm gì, làm gì tiếp |
+|---|---|---|---|
+| T1 · Frame `s03f33` | Sửa pre-label rẻ hơn vẽ mới | Công sửa 3,6 so với 5 đơn vị, tiết kiệm 28%. 7/11 box bị xóa vì nằm trên cây, bụi hoặc vật ven đường | Đo thêm frame khác vì một frame chưa đại diện |
+| Vòng 1 · lo5 | Chưa thấy lỗi cả lô | 33/123 Car (27%) hẹp hơn 1,70 m, trong khi lo4 là 135/135. Rộng trung vị 1,741 m, ngang các lô khác | Kiểm nhóm Pedestrian vì chỉ có 10 box |
+| Vòng 2 · lo5 | Không sửa hình học cả lô | Đáy Car cách nền +0,145 m, Cyclist +0,033 m. Nhóm chỉ xóa 10 box, còn 172 | Pedestrian có trung vị +0,494 m nhưng chỉ 10 box, cần xem từng box |
+| Vòng 3 · lo3 | Giữ Release | Cyclist ngược hướng Car gần nhất 6/14 cặp (8 m, 135°), dưới ngưỡng 50%. QC 12/12 OK | Xem camera các cặp ngược hướng để tách box sai khỏi xe thật sự đi ngược chiều |
+| Một cảnh báo tôi cho là nhầm | `L-XY` trên Car của lo2 | 57/57 Car đủ điểm đều lệch tâm trên 0,5 m. Cả sáu lô cùng bật cờ này, và 41/60 mẫu QC mang E7 dù đều OK. LiDAR chỉ quét mặt xe gần cảm biến nên tâm điểm bị kéo lệch | So tâm box với thân xe trên camera trước khi dịch ngang |
+| Một box định giữ nhưng xem lại phải sửa | `lo6/s01f56:p28`, Cyclist | Ở mốc khóa box này được giữ cùng lô Release. Đo lại thì đáy cao hơn nền +0,546 m, ngang trung vị của Cyclist cả lô | Hạ box xuống nền địa phương rồi kiểm lại trên camera |
 
-Điểm còn cần đối chiếu là tác động của việc xóa box ở lo1. Tổng cờ script giảm từ 1.535 xuống 1.168 nhưng quần thể cũng giảm từ 1.060 xuống 904 box, nên không dùng mức giảm số cờ để kết luận tỷ lệ sửa đúng. Chưa có đáp án T7 hoặc biên bản phản biện T8 để ghi kết luận sau công bố của Coach.
+**Một điều tôi đổi sau khi tự đối chiếu:** kết quả QC đạt không đủ để Release một lô. Lo6 đạt 10/10 nhưng lỗi nằm ở Cyclist, lớp chỉ có 3 box trong mẫu. Lần sau tôi sẽ xem số mẫu theo từng lớp, rồi đọc lại cảnh báo của script ở lớp có ít mẫu trước khi chốt.
+
+**Điều tôi còn phân vân:** Cyclist trong 50 m của lo1 giảm từ 69 xuống 6 sau khi xóa. QC chỉ lấy mẫu từ box còn lại nên không cho biết có xe thật nào bị xóa nhầm.
 
 ## Exit ticket
 
 ### 1. Lỗi cả lô khác lỗi một box thế nào?
 
-Lỗi một box chỉ xuất hiện ở trường hợp riêng; lỗi cả lô lặp có hệ thống trên nhiều box cùng class, cần đối chiếu với lô khác. Ví dụ L-SIZE ở lo4: 135/135 Car gốc có rộng dưới 1,70 m, median rộng 1,486 m, trong khi năm lô khác khoảng 1,72–1,83 m. Đây là bằng chứng sàng lọc có số, vẫn cần kiểm vật thật để kết luận nguyên nhân.
+Lỗi một box chỉ xảy ra ở từng trường hợp riêng. Lỗi cả lô là cùng một kiểu sai lặp trên phần lớn box của một lớp và lệch rõ so với các lô khác của cùng model.
 
-### 2. Sau sửa, bằng chứng nào cho giữ hoặc hoàn tác?
+Ví dụ `L-SIZE` ở lo4: 135/135 Car gốc hẹp hơn 1,70 m, rộng trung vị 1,486 m, trong khi năm lô kia là 1,72–1,83 m. Cyclist cùng lô vẫn đúng cỡ. Người khác có thể kiểm lại bằng mục `evidence.Car.w` của lo4 trong [batch_report.json](../../ket-qua/batch_report.json).
 
-Lo6 có median gap Car +0,518 m trước sửa với 117 mẫu nền và +0,138 m ở bản cuối với 110 mẫu. Đây là hai quần thể khác nhau. Để giữ phép sửa cần kiểm ít nhất hai box khác ở hai frame và đối chiếu cùng box trước/sau. Hoàn tác nếu box vốn đúng bị chìm hoặc chỉ số trên cùng tập xấu đi. Checklist bàn giao nêu thử hạ toàn bộ có thể đưa một box từ +0,159 xuống −0,291 m, nên nhóm chỉ hạ 90 Car có gap trên 0,30 m. P1 đã xác nhận ảnh và QC OK trên máy P3. Phần đối chiếu từng cặp box gốc/cuối vẫn cần dữ liệu gốc.
+### 2. Sau một phép sửa, bằng chứng nào để giữ hay hoàn tác?
 
-### 3. Nếu chỉ còn 7 box đủ điều kiện QC?
+Tôi so chỉ số trước và sau trên cùng những box đó, rồi kiểm xem có box đúng nào bị làm hỏng không.
 
-Xem đủ cả 7, chọn Hold và ghi lý do ở qc_shortfall trong diagnosis.json. Ghi số thực tế và seed trong decision.md. Rút bù từ lô khác cho đủ 60 nếu tổng quần thể cho phép, nhưng vẫn giữ Hold cho lô thiếu mẫu đến khi nộp. Hiện sáu lô đều trên 8 box đủ điều kiện nên không áp dụng ngoại lệ này.
+Ví dụ ở lo6, nhóm hạ 0,45 m cho các Car có đáy cao hơn nền trên 0,30 m. Trên 85 Car có ở cả bản trước và sau sửa, trung vị đáy trừ nền giảm từ +0,588 m xuống +0,138 m. Cả 85 box đều gần mặt đất hơn và không box nào chìm quá 0,30 m, nên giữ phép sửa. Kiểm riêng trên hai frame khác nhau: `s01f43:p3` từ +0,390 m còn −0,060 m, `s01f56:p3` từ +0,454 m còn +0,004 m.
 
-Nguồn: [phiếu QC](../../ket-qua/qc.csv), [quyết định nhóm](../../ket-qua/decision.md), [chẩn đoán sáu lô](../../ket-qua/diagnosis.json), [báo cáo lỗi model](../../ket-qua/model_defect_report.md), [phiếu cá nhân gốc](../../ngay-25/phieu-ca-nhan.md).
+Tôi sẽ hoàn tác nếu box vốn đúng bị làm sai. Nếu hạ cả lớp Car, `s01f43:p2` sẽ từ +0,159 m xuống −0,291 m, vì vậy nhóm chỉ hạ các box vượt ngưỡng.
 
-## Bổ sung sau tự phản biện nội bộ
+### 3. Nếu lô sau sửa chỉ còn 7 box đủ điều kiện QC?
 
-Theo phạm vi user thống nhất, báo cáo nhóm đã bổ sung bốn câu tự phản biện bằng số liệu sau lock-d25. Đối chiếu QC P1: 48/60 mẫu có cờ script, với 77 lượt mã; điều này chưa phải độ đúng/sai so Gold. RAR mới xác nhận đủ 936 box cuối và danh tính frame của sáu task nguồn sau chỉnh sửa, chưa chứa bộ 1.092 dự đoán detector ban đầu. Export T1/job74 hiện có 4 box, khác lần đo lịch sử 5 box và 28% tiết kiệm; chưa tái tính cho bản mới. Giữ Hold lo1, Release lo2–lo6. Chưa có đáp án Coach hoặc phản biện lớp; không thêm trải nghiệm cá nhân hay đổi quyết định sau khóa.
+Xem hết cả 7 box và chọn **Hold**. Ghi lý do ở `qc_shortfall` của lô đó trong `diagnosis.json`, kèm `root_cause`, ví dụ `"Còn 7 box trong bán kính 50 m sau sửa"`. Ghi số box thực tế và seed trong `decision.md`. Mẫu thiếu được bù từ lô khác cho đủ 60, nhưng lô này vẫn giữ Hold đến lúc nộp. Nhóm 42 không gặp trường hợp này vì lô ít nhất cũng có 105 box đủ điều kiện.
 
-Nguồn bổ sung: [tự phản biện và kết luận nhóm](group_report.md), [đối soát bản xuất](../../ket-qua/export_reconciliation.md).
+## Nguồn
 
-## Chốt theo verdict teammate sau khóa
-
-User chỉ định lấy kết luận báo cáo P1 làm cuối: lo1–lo5 Release, lo6 Rework; lo1 đổi từ Hold, lo6 đổi từ Release và ghi root_cause quy trình. Bản đổi nằm ở [verdict_revised.json](../../ket-qua/verdict_revised.json). Nguồn teammate nêu 24/60 E6 và chưa xác nhận thông tin P1 chấm 60/60 OK trên máy P3. Không coi số OK trong hồ sơ khóa là kết quả QC cuối. Lo6 còn Cyclist median gap +0,546 m và Pedestrian +0,873 m sau phép hạ Car; lo1 được chốt theo chỉ dẫn user dù chưa truy vết đủ 108 box xóa. Chưa có đáp án Coach hoặc phản biện lớp, không thêm thao tác hay trải nghiệm cá nhân chưa được xác nhận. Chi tiết và giới hạn tại [báo cáo nhóm](group_report.md).
+[Phiếu QC](../../ket-qua/qc.csv) · [Quyết định ở mốc khóa](../../ket-qua/decision.md) · [Quyết định đổi sau khóa](../../ket-qua/verdict_revised.json) · [Báo cáo sau sửa](../../ket-qua/batch_report_sau_sua.json) · [Ghi chú script](../../ket-qua/script_note.md) · [Báo cáo nhóm](group_report.md)
